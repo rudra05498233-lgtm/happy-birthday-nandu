@@ -189,6 +189,8 @@ img,svg{max-width:100%}
 @media (min-width:700px) and (min-height:600px){main section,#welcome>:not(i,.mine),#intro>*{zoom:1.25}#welcome>p.mine{width:240px;font-size:1.4rem;right:28px}.cn{font-size:2.8rem}}
 @media (min-width:1200px) and (min-height:700px){main section{zoom:1.4}}
 @media (max-height:700px){#welcome{padding-top:120px;gap:8px}#welcome .shy{width:min(150px,28vh)}#welcome h1{font-size:clamp(2.2rem,9vh,3.4rem)}#welcome>p:not(.mine){margin:0}}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+#main,#gs,#ws,#sent{overflow:hidden}
 </style>
 </head>
 <body>
@@ -359,7 +361,7 @@ add("rays");add("flags");
 for(let n=0;n<8;n++)add("balloon",`left:${n*13}%;--h:${[340,315,265,45][n%4]};animation-duration:${9+n%3*2}s;animation-delay:${-n*1.7}s`);
 for(let n=0;n<18;n++)add("star",`left:${(n*37)%96}%;top:${(n*53)%94}%;animation-delay:${-n*.3}s`);
 const fire=()=>{if(w.style.display=="none")return;burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.25));setTimeout(fire,1700)};setTimeout(fire,600)}
-{const o=$("intro");const lines=["It's 28th December today...","Someone's turning 15 years old this year 👀","Hmm... who could it be?","Ohhh wait. It's YOU! 🎂"];let n=1,t;
+{const o=$("intro");const lines=["It's 28th December today...","Someone's turning 15 years old today 👀","Hmm... who could it be?","Ohhh wait. It's YOU! 🎂"];let n=1,t;
 const next=()=>{clearTimeout(t);if(n==lines.length){o.classList.add("bye");setTimeout(()=>{o.remove();$("welcome").querySelectorAll("h1 span,h1 b,.shy,p,#start").forEach(e=>e.getAnimations().forEach(a=>{a.cancel();a.play()}));burst()},600);o.onclick=null;return}o.textContent="";el("p",lines[n++],o);el("small","tap to continue",o)};o.onclick=next}
 el("p","Hope you like what I made for you. Don't judge, it took me a lot of time to build 😌",$("welcome")).className="mine";
 </script>

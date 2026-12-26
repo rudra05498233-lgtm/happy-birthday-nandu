@@ -192,7 +192,7 @@ img,svg{max-width:100%}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas><div class="edge"></div><div class="cn a">🌸<i>🎀</i></div><div class="cn b">🍫<i>✨</i></div><div class="cn d">🧸<i>💗</i></div>
+<div id="intro"><p>It's 28th December today...</p><small>tap to continue</small></div><canvas id="fx"></canvas><div class="edge"></div><div class="cn a">🌸<i>🎀</i></div><div class="cn b">🍫<i>✨</i></div><div class="cn d">🧸<i>💗</i></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="fur" cx=".4" cy=".3" r=".85"><stop stop-color="#ffe3ae"/><stop offset=".6" stop-color="#e9b668"/><stop offset="1" stop-color="#b9772f"/></radialGradient>
 <linearGradient id="earg" x2="0" y2="1"><stop stop-color="#d99a4c"/><stop offset="1" stop-color="#96581f"/></linearGradient></defs></svg>
@@ -338,7 +338,7 @@ let wt=[];
 $("wishBtn").onclick=()=>{$("wishBtn").classList.add("hide");$("cake").classList.add("out");tone(900,1,"triangle",0,100);for(let k=0;k<14;k++){const h=el("span",k%2?"✦":"♥",$("ws"));h.className="pop";h.style.left=4+k*6.5+"%";h.style.animationDelay=k*.1+"s";setTimeout(()=>h.remove(),2800)}
 wt=[setTimeout(()=>{show("sent");chime();burst();burst(W*.2,H*.35);burst(W*.8,H*.35)},1500),setTimeout(()=>{show("wcard");},4200)]};
 
-["Scroll slowly and tap the pink buttons. No skipping chapters 👀","Tap the envelope. Gently, it's precious 💌","Tap each love note to open it. All five, I'm counting 😌","Tap the puppy. He demands attention 🐾","A special someone has a message for you. Read every word 🐾","Break off every square of chocolate 🍫","Press the button, then wait. There's more than you think 🎁","Wish first, THEN press the button. No cheating 🤭","One button left. You know what to do ❤️"].forEach((t,n)=>{const s=document.querySelectorAll("main section")[n];el("p",t,s).className="guide";s.querySelector("h2").after(s.lastChild)});
+[[1,"Tap the envelope 💌"],[2,"Tap each note to open it. All five 😌"]].forEach(([n,t])=>{const s=document.querySelectorAll("main section")[n];el("p",t,s).className="guide";s.querySelector("h2").after(s.lastChild)});
 $("last").onclick=()=>{chime();burst();setTimeout(()=>burst(W/4,H/3),350);show("final");setTimeout(()=>show("sign"),1200)};
 ["env","gift"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter")$(i).click()});
 const go=$("start").onclick;let taps=0;
@@ -352,15 +352,15 @@ const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle(
 setTimeout(()=>{document.querySelectorAll("main h2,.guide,.hello,.buddy,.frame,.bar,.cake,.tiny").forEach(e=>{e.classList.add("rv");rv.observe(e)});document.querySelectorAll("main section").forEach(s=>live.observe(s))});
 {const S=[...document.querySelectorAll("main section")];S.slice(1).forEach(s=>s.classList.add("locked"));let cur=0;
 const end=n=>S[n].getBoundingClientRect().bottom<=innerHeight+40;
-const done=[()=>end(0),()=>$("env").classList.contains("open"),()=>{document.querySelectorAll("#cards .open").forEach(b=>b.dataset.seen=1);return document.querySelectorAll("#cards [data-seen]").length==5},()=>$("say").textContent!="Tap the puppy",()=>end(4),()=>!$("bar").querySelector("button:not(.gone)"),()=>!$("s4").classList.contains("hide"),()=>!$("wcard").classList.contains("hide")];
+const done=[()=>end(0),()=>$("env").classList.contains("open"),()=>{document.querySelectorAll("#cards .open").forEach(b=>b.dataset.seen=1);return document.querySelectorAll("#cards [data-seen]").length==5},()=>$("say").textContent!="Tap the puppy",()=>end(4),()=>true,()=>!$("s4").classList.contains("hide"),()=>!$("wcard").classList.contains("hide")];
 setInterval(()=>{if(cur<done.length&&$("main").style.display=="block"&&done[cur]())S[++cur].classList.remove("locked")},400)}
 {const w=$("welcome"),add=(c,css)=>{const e=el("i","",w);e.className=c;e.style.cssText=css||"";e.setAttribute("aria-hidden","true")};
 add("rays");add("flags");
 for(let n=0;n<8;n++)add("balloon",`left:${n*13}%;--h:${[340,315,265,45][n%4]};animation-duration:${9+n%3*2}s;animation-delay:${-n*1.7}s`);
 for(let n=0;n<18;n++)add("star",`left:${(n*37)%96}%;top:${(n*53)%94}%;animation-delay:${-n*.3}s`);
 const fire=()=>{if(w.style.display=="none")return;burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.25));setTimeout(fire,1700)};setTimeout(fire,600)}
-{const o=el("div","",document.body);o.id="intro";const lines=["It's 28th December today...","Someone's turning 15 years old this year 👀","Hmm... who could it be?","Ohhh wait. It's YOU! 🎂"];let n=0,t;
-const next=()=>{clearTimeout(t);if(n==lines.length){o.classList.add("bye");setTimeout(()=>{o.remove();$("welcome").querySelectorAll("h1 span,h1 b,.shy,p,#start").forEach(e=>e.getAnimations().forEach(a=>{a.cancel();a.play()}));burst()},600);o.onclick=null;return}o.textContent="";el("p",lines[n++],o);el("small","tap to continue",o)};o.onclick=next;next()}
+{const o=$("intro");const lines=["It's 28th December today...","Someone's turning 15 years old this year 👀","Hmm... who could it be?","Ohhh wait. It's YOU! 🎂"];let n=1,t;
+const next=()=>{clearTimeout(t);if(n==lines.length){o.classList.add("bye");setTimeout(()=>{o.remove();$("welcome").querySelectorAll("h1 span,h1 b,.shy,p,#start").forEach(e=>e.getAnimations().forEach(a=>{a.cancel();a.play()}));burst()},600);o.onclick=null;return}o.textContent="";el("p",lines[n++],o);el("small","tap to continue",o)};o.onclick=next}
 el("p","Hope you like what I made for you. Don't judge, it took me a lot of time to build 😌",$("welcome")).className="mine";
 </script>
 <script data-goatcounter="https://rudra054.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
